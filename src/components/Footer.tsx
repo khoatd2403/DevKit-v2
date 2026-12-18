@@ -1,10 +1,7 @@
-import { Github, Heart } from 'lucide-react'
+import { Heart } from 'lucide-react'
 import { useLang } from '../context/LanguageContext'
 
-const REPO = 'https://github.com/khoatd2403/DevKit-v2'
-
-const BUG_URL = `${REPO}/issues/new?assignees=khoatd2403&labels=bug&title=${encodeURIComponent('Bug: ')}&body=${encodeURIComponent('## Describe the bug\n\n## Steps to reproduce\n1. \n2. \n\n## Expected behavior\n\n## Screenshots (if any)\n')}`
-const FEATURE_URL = `${REPO}/issues/new?assignees=khoatd2403&labels=enhancement&title=${encodeURIComponent('Feature: ')}&body=${encodeURIComponent('## What problem does this solve?\n\n## Describe the feature\n\n## Additional context\n')}`
+const openFeedback = () => window.dispatchEvent(new CustomEvent('open-feedback'))
 
 export default function Footer() {
   const { t } = useLang()
@@ -35,9 +32,8 @@ export default function Footer() {
       title: t.footerProject,
       items: [
         { label: 'Blog', href: '/blog/' },
-        { label: 'GitHub', href: REPO, external: true },
-        { label: t.footerReportBug, href: BUG_URL, external: true },
-        { label: t.footerFeatureRequest, href: FEATURE_URL, external: true },
+        { label: t.footerReportBug, href: '#', onClick: openFeedback },
+        { label: t.footerFeatureRequest, href: '#', onClick: openFeedback },
         { label: t.whatsNew, href: '#', onClick: () => window.dispatchEvent(new CustomEvent('open-changelog')) },
       ],
     },
@@ -65,15 +61,6 @@ export default function Footer() {
             <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
               {t.footerDesc}
             </p>
-            <a
-              href="https://github.com/khoatd2403/DevKit-v2"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-4 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            >
-              <Github size={15} />
-              {t.footerSocial}
-            </a>
           </div>
 
           {/* Links */}
@@ -177,15 +164,6 @@ export default function Footer() {
             <p className="flex items-center gap-1">
               {t.footerBuiltWith.split('{heart}')[0]} <Heart size={11} className="text-red-400 fill-red-400" /> {t.footerBuiltWith.split('{heart}')[1]}
             </p>
-            <a
-              href="https://paypal.me/tranphu0ng"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-500 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900 transition-colors text-xs font-medium"
-            >
-              <Heart size={11} className="fill-blue-500 dark:fill-blue-400" />
-              {t.support}
-            </a>
           </div>
         </div>
       </div>

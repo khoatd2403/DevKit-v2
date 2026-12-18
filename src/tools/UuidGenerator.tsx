@@ -2,21 +2,21 @@ import { useState } from 'react'
 import CopyButton from '../components/CopyButton'
 import { RefreshCw, Copy, Check } from 'lucide-react'
 
+// Both versions use the browser's CSPRNG; Math.random() is not suitable for IDs
+// that must be unguessable.
 function uuidv4() {
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
-    const r = Math.random() * 16 | 0
-    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16)
-  })
+  return crypto.randomUUID()
 }
 
+// RFC 9562 UUIDv7: 48-bit Unix ms timestamp, version 7, variant 10, 74 random bits.
 function uuidv7() {
-  const now = BigInt(Date.now())
-  const randA = BigInt(Math.floor(Math.random() * 0xFFF))
-  const randB = BigInt(Math.floor(Math.random() * 0x3FFFFFFFFFFFFFFF))
-  const ts = now.toString(16).padStart(12, '0')
-  const a = randA.toString(16).padStart(3, '0')
-  const b = ((randB | BigInt('0x8000000000000000')) & BigInt('0xBFFFFFFFFFFFFFFF')).toString(16).padStart(16, '0')
-  return `${ts.slice(0, 8)}-${ts.slice(8)}-7${a}-${b.slice(0, 4)}-${b.slice(4)}`
+  const b = crypto.getRandomValues(new Uint8Array(16))
+  let ts = Date.now()
+  for (let i = 5; i >= 0; i--) { b[i] = ts % 256; ts = Math.floor(ts / 256) }
+  b[6] = (b[6]! & 0x0f) | 0x70
+  b[8] = (b[8]! & 0x3f) | 0x80
+  const h = Array.from(b, x => x.toString(16).padStart(2, '0')).join('')
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`
 }
 
 export default function UuidGenerator() {

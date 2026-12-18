@@ -5,14 +5,15 @@ import CopyButton from '../components/CopyButton'
 import FileDropTextarea from '../components/FileDropTextarea'
 
 function encodeBinary(text: string): string {
-  return Array.from(text)
-    .map(c => c.charCodeAt(0).toString(2).padStart(8, '0'))
+  // One 8-bit group per UTF-8 byte, so non-ASCII text round-trips.
+  return Array.from(new TextEncoder().encode(text))
+    .map(b => b.toString(2).padStart(8, '0'))
     .join(' ')
 }
 
 function decodeBinary(binary: string): { result: string; error: string } {
   const parts = binary.trim().split(/\s+/).filter(Boolean)
-  const chars: string[] = []
+  const bytes: number[] = []
   for (const part of parts) {
     if (!/^[01]+$/.test(part)) {
       return { result: '', error: `Invalid binary sequence: "${part}". Only 0 and 1 are allowed.` }
@@ -20,9 +21,9 @@ function decodeBinary(binary: string): { result: string; error: string } {
     if (part.length !== 8) {
       return { result: '', error: `Invalid binary sequence: "${part}". Each group must be exactly 8 bits.` }
     }
-    chars.push(String.fromCharCode(parseInt(part, 2)))
+    bytes.push(parseInt(part, 2))
   }
-  return { result: chars.join(''), error: '' }
+  return { result: new TextDecoder('utf-8').decode(new Uint8Array(bytes)), error: '' }
 }
 
 export default function BinaryEncodeDecode() {

@@ -165,8 +165,8 @@ export const tools: Tool[] = [
     tags: ['password', 'generator', 'security', 'random', 'online'],
     popular: true,
     seoDescription: 'Generate strong, cryptographically secure passwords online. Customize length and character sets (symbols, numbers, cases) with 100% local, no-server generation.',
-    longDescription: 'Password Generator creates cryptographically strong, random passwords using the browser\'s secure random number generator — not a predictable pseudo-random algorithm. Choose any combination of uppercase, lowercase, digits, and special characters across lengths from 8 to 128. Unlike password fields in apps that may log keystrokes, this tool generates credentials entirely client-side and never transmits them anywhere, making it safe even for generating master passwords.',
-    howToUse: '1. **Choose** your desired length (up to 128 characters).\n2. **Toggle** character sets: Uppercase, Lowercase, Numbers, and Symbols.\n3. **Add** specific characters to exclude if required.\n4. **Copy** your new secure password instantly.',
+    longDescription: 'Password Generator creates cryptographically strong, random passwords using the browser\'s secure random number generator — not a predictable pseudo-random algorithm. Choose any combination of uppercase, lowercase, digits, and special characters across lengths from 4 to 128, and generate up to 20 at once. Unlike password fields in apps that may log keystrokes, this tool generates credentials entirely client-side and never transmits them anywhere, making it safe even for generating master passwords.',
+    howToUse: '1. **Choose** your desired length (up to 128 characters).\n2. **Toggle** character sets: Uppercase, Lowercase, Numbers, and Symbols.\n3. **Pick** how many passwords to generate (1, 5, 10 or 20) and click **Generate**.\n4. **Copy** the one you want. The strength meter rates the first result.',
     commonErrors: '- **Complexity Warning**: Ensure you include symbols and numbers for high-entropy passwords.\n- **Clipboard Risks**: Always clear your clipboard after pasting your password into a secure manager.',
   },
   {
@@ -179,8 +179,8 @@ export const tools: Tool[] = [
     new: true,
     seoDescription: 'Generate and verify BCrypt password hashes online. Securely test BCrypt salts and hash matching with 100% client-side processing for developer safety.',
     longDescription: 'BCrypt Hash generates and verifies bcrypt password hashes, the industry-standard algorithm for storing user passwords securely. Unlike MD5 or SHA, bcrypt is intentionally slow and includes a configurable work factor (cost), making brute-force attacks computationally prohibitive. Backend developers use this tool to test password hashing logic, verify stored hash compatibility, and calibrate cost factors before deploying authentication systems.',
-    howToUse: '1. **Enter** the plain text password you want to hash or verify.\n2. **Set cost factor** (salt rounds) for generation (default is 10).\n3. **Input existing hash** to check if it matches the current text.\n4. **Generate** or verify results instantly in your browser.',
-    commonErrors: '- **High Cost Factor**: Values above 12 may significantly slow down generation in some browsers.\n- **Invalid Format**: Ensure BCrypt hashes start with standard prefixes like `$2a$` or `$2b$`.',
+    howToUse: '1. **Enter** the plain text password you want to hash or verify.\n2. **Set cost factor** (salt rounds) for generation (default is 10).\n3. **Click Generate Hash**. Each run uses a fresh random salt, so the same password gives a different hash every time.\n4. **To verify**, paste a password and an existing `$2a$`/`$2b$`/`$2y$` hash. The tool re-hashes with that hash\'s salt and cost and tells you whether they match.',
+    commonErrors: '- **High Cost Factor**: Each +1 doubles the work; cost 14 can take a second or more in a browser.\n- **72-byte limit**: bcrypt ignores everything after the first 72 bytes of the password. The tool warns when you cross it.\n- **Invalid Format**: Ensure BCrypt hashes start with standard prefixes like `$2a$` or `$2b$`.',
   },
 
   // String

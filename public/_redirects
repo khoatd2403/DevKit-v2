@@ -1,1 +1,28 @@
-/*  /index.html  200
+# Known app routes — serve the SPA shell (200) so React Router can handle
+# nested paths that aren't prerendered (e.g. blog tag pages handled by client).
+# Anything not matched here falls through to /404.html with a real 404 status.
+/tools/*               /index.html   200
+/json-tools/*          /index.html   200
+/encoding-tools/*      /index.html   200
+/crypto-tools/*        /index.html   200
+/security-tools/*      /index.html   200
+/string-tools/*        /index.html   200
+/number-tools/*        /index.html   200
+/datetime-tools/*      /index.html   200
+/web-tools/*           /index.html   200
+/color-tools/*         /index.html   200
+/generator-tools/*     /index.html   200
+/formatter-tools/*     /index.html   200
+/converter-tools/*     /index.html   200
+/dotnet-tools/*        /index.html   200
+/ai-tools/*            /index.html   200
+/misc-tools/*          /index.html   200
+/blog/*                /index.html   200
+/about                 /index.html   200
+/contact               /index.html   200
+/privacy               /index.html   200
+/terms                 /index.html   200
+
+# Unknown URLs get a real 404 — stops Google flagging the SPA fallback as
+# soft 404 / duplicate-of-homepage when it discovers a stale or typo URL.
+/*                     /404.html     404

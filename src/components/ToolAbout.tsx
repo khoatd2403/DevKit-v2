@@ -81,7 +81,7 @@ export const ToolAbout: React.FC<ToolAboutProps> = ({ toolId, toolName, category
       faqs: [
         {
           q: isVi ? 'Tôi có phải trả phí không?' : 'Is this tool free?',
-          a: isVi ? 'Không, tất cả công cụ tại DevTools Online đều hoàn toàn miễn phí và không có quảng cáo phiền nhiễu.' : 'No, all tools on DevTools Online are completely free to use with no hidden costs or annoying ads.'
+          a: isVi ? 'Không. Tất cả công cụ tại DevTools Online đều miễn phí. Trang được duy trì nhờ quảng cáo hiển thị, không đặt trong vùng làm việc của công cụ.' : 'Yes. Every tool on DevTools Online is free to use with no sign-up. The site is funded by display ads, which are kept out of the tool workspace.'
         },
         {
           q: isVi ? 'Dữ liệu của tôi có an toàn không?' : 'Is my data secure?',

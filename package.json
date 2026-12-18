@@ -5,15 +5,17 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsx scripts/generate-version.ts && tsx scripts/export-tools-data.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-rss.ts && tsx scripts/generate-og.ts && tsc -b && vite build && tsx scripts/prerender-meta.ts",
+    "build": "tsx scripts/generate-version.ts && tsx scripts/export-tools-data.ts && tsx scripts/generate-sitemap.ts && tsx scripts/generate-rss.ts && tsx scripts/generate-og.ts && tsc -b && vite build && tsx scripts/prerender-meta.ts && tsx scripts/submit-indexnow.ts",
     "setup-hooks": "tsx scripts/setup-hooks.ts",
     "generate-og": "tsx scripts/generate-og.ts",
+    "generate-favicon": "tsx scripts/generate-favicon.ts",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
     "@types/qrcode": "^1.5.6",
+    "bcryptjs": "^3.0.3",
     "exifreader": "^4.37.0",
     "js-md5": "^0.8.3",
     "js-sha256": "^0.11.0",

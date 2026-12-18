@@ -64,7 +64,7 @@ export const toolAboutTranslations: Record<string, Record<string, ToolAboutConte
         { title: 'Uniqueness', desc: 'Extremely low probability of collision (duplicates).' },
         { title: 'Decentralized', desc: 'Generate IDs offline without asking a central database.' },
         { title: 'Scalability', desc: 'Perfect for distributed systems and microservices.' },
-        { title: 'Standardized', desc: 'RFC 4122 compliant, supported by all major platforms.' }
+        { title: 'Standardized', desc: 'Follows RFC 9562 (the successor to RFC 4122) for both v4 and v7, supported by all major platforms.' }
       ],
       example: '550e8400-e29b-41d4-a716-446655440000',
       faqs: [

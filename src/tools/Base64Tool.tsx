@@ -5,6 +5,23 @@ import FileDropTextarea from '../components/FileDropTextarea'
 import { useShareableState } from '../hooks/useShareableState'
 import { SmartNextSteps } from '../components/SmartNextSteps'
 
+// UTF-8 aware: btoa/atob alone only handle Latin-1 and throw on "Việt" or emoji.
+function encodeBase64(text: string) {
+  let bin = ''
+  for (const b of new TextEncoder().encode(text)) bin += String.fromCharCode(b)
+  return btoa(bin)
+}
+
+// Also accepts Base64URL (-, _), missing "=" padding and line breaks (MIME).
+function decodeBase64(b64: string) {
+  let s = b64.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/')
+  if (s.length % 4 === 1) throw new Error('Invalid Base64 length.')
+  s += '='.repeat((4 - (s.length % 4)) % 4)
+  const bin = atob(s)
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0))
+  return new TextDecoder('utf-8').decode(bytes)
+}
+
 export default function Base64Tool() {
   const [input, setInput] = usePersistentState('tool-base64-input', 'SGVsbG8sIFdvcmxkISBUaGlzIGlzIGEgQmFzZTY0IGVuY29kaW5nIGV4YW1wbGUu')
   useShareableState(input, setInput)
@@ -15,11 +32,7 @@ export default function Base64Tool() {
   const process = (val: string, m: 'encode' | 'decode') => {
     if (!val.trim()) { setOutput(''); setError(''); return }
     try {
-      if (m === 'encode') {
-        setOutput(btoa(val))
-      } else {
-        setOutput(atob(val))
-      }
+      setOutput(m === 'encode' ? encodeBase64(val) : decodeBase64(val))
       setError('')
     } catch (e) {
       setError((e as Error).message)

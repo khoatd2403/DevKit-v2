@@ -9,6 +9,21 @@ const CHARSETS = {
   symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?',
 }
 
+// Uniform pick from the charset: bytes >= the largest multiple of charset.length
+// are rejected, otherwise `byte % n` would favour the first (256 % n) characters.
+function randomString(charset: string, length: number) {
+  const n = charset.length
+  const limit = 256 - (256 % n)
+  let out = ''
+  while (out.length < length) {
+    for (const b of crypto.getRandomValues(new Uint8Array(length * 2))) {
+      if (b < limit) out += charset[b % n]
+      if (out.length === length) break
+    }
+  }
+  return out
+}
+
 function getStrength(pwd: string) {
   let score = 0
   if (pwd.length >= 8) score++
@@ -34,7 +49,7 @@ export default function PasswordGenerator() {
   const generate = useCallback(() => {
     const charset = Object.entries(options).filter(([, v]) => v).map(([k]) => CHARSETS[k as keyof typeof CHARSETS]).join('')
     if (!charset) return
-    const gen = () => Array.from(crypto.getRandomValues(new Uint8Array(length))).map(b => charset[b % charset.length]).join('')
+    const gen = () => randomString(charset, length)
     const list = Array.from({ length: count }, gen)
     setPassword(list[0]!)
     setPasswords(list)

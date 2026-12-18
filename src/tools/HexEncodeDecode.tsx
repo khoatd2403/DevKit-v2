@@ -5,8 +5,9 @@ import CopyButton from '../components/CopyButton'
 import FileDropTextarea from '../components/FileDropTextarea'
 
 function encodeHex(text: string): string {
-  return Array.from(text)
-    .map(c => c.charCodeAt(0).toString(16).padStart(2, '0'))
+  // Encode the UTF-8 bytes, so "€" becomes "e2 82 ac" and round-trips.
+  return Array.from(new TextEncoder().encode(text))
+    .map(b => b.toString(16).padStart(2, '0'))
     .join(' ')
 }
 
@@ -23,14 +24,14 @@ function decodeHex(hex: string): { result: string; error: string } {
     pairs = cleaned.match(/.{2}/g) ?? []
   }
 
-  const chars: string[] = []
+  const bytes: number[] = []
   for (const pair of pairs) {
     if (!/^[0-9a-fA-F]{2}$/.test(pair)) {
       return { result: '', error: `Invalid hex pair: "${pair}". Each byte must be exactly 2 hex characters (0-9, a-f).` }
     }
-    chars.push(String.fromCharCode(parseInt(pair, 16)))
+    bytes.push(parseInt(pair, 16))
   }
-  return { result: chars.join(''), error: '' }
+  return { result: new TextDecoder('utf-8').decode(new Uint8Array(bytes)), error: '' }
 }
 
 export default function HexEncodeDecode() {

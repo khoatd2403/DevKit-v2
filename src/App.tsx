@@ -135,6 +135,13 @@ function AppInner() {
     return () => globalThis.removeEventListener('open-changelog', handler)
   }, [])
 
+  // Listen for feedback open event from Footer
+  useEffect(() => {
+    const handler = () => { setFeedbackTool(undefined); setFeedbackOpen(true) }
+    globalThis.addEventListener('open-feedback', handler)
+    return () => globalThis.removeEventListener('open-feedback', handler)
+  }, [])
+
   const handleDismissBanner = () => {
     setBannerDismissed(true)
     localStorage.setItem('devkit-pwa-banner-dismissed', 'true')
@@ -278,7 +285,8 @@ function AppInner() {
             <ChangelogModal open={changelogOpen} onClose={() => setChangelogOpen(false)} />
             <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
             <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
-            <OnboardingTour />
+            {/* Home only: on tool/content pages the modal hid the page from first-time visitors. */}
+            {location.pathname === '/' && <OnboardingTour />}
             <ToastContainer />
             <CookieBanner />
           </Suspense>

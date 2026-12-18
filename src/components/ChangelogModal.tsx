@@ -128,15 +128,7 @@ export default function ChangelogModal({ open, onClose }: ChangelogModalProps) {
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-3 border-t border-gray-100 dark:border-gray-800 shrink-0 flex items-center justify-between">
-          <a
-            href="https://github.com/khoatd2403/DevKit-v2"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-primary-600 dark:text-primary-400 hover:underline"
-          >
-            {t.changelogFullHistory}
-          </a>
+        <div className="px-5 py-3 border-t border-gray-100 dark:border-gray-800 shrink-0 flex items-center justify-end">
           <button onClick={onClose} className="btn-primary text-sm" aria-label={t.gotIt}>{t.gotIt}</button>
         </div>
       </div>

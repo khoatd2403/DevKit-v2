@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { X, Bug, Lightbulb, Palette, MessageSquare, Copy, Check, ExternalLink, ChevronDown, Wrench } from 'lucide-react'
+import { X, Bug, Lightbulb, Palette, MessageSquare, Copy, Check, ChevronDown, Wrench } from 'lucide-react'
 import { useLang } from '../context/LanguageContext'
 import { tools } from '../tools-registry'
 
@@ -101,11 +101,6 @@ export default function FeedbackModal({ open, onClose, toolName }: FeedbackModal
 
   const markdownFallback = `**[${feedbackTypeData.label}]${selectedTool ? ` — ${selectedTool}` : ''}**\n\n${message}`
 
-  const labelMap: Record<FeedbackType, string> = { bug: 'bug', feature: 'enhancement', ux: 'ux', general: 'feedback' }
-  const githubTitle = `${feedbackTypeData.label}${selectedTool ? ` — ${selectedTool}` : ''}: `
-  const githubBody = `**Type:** ${feedbackTypeData.label}\n${selectedTool ? `**Tool:** ${selectedTool}\n` : ''}\n## Message\n\n${message}\n\n---\n*Submitted via DevTools Online feedback form*`
-  const githubUrl = `https://github.com/khoatd2403/DevKit-v2/issues/new?assignees=khoatd2403&labels=${labelMap[type]}&title=${encodeURIComponent(githubTitle)}&body=${encodeURIComponent(githubBody)}`
-
   const copyMarkdown = async () => {
     await navigator.clipboard.writeText(markdownFallback)
     setCopied(true)
@@ -145,14 +140,14 @@ export default function FeedbackModal({ open, onClose, toolName }: FeedbackModal
                 {t.feedbackSuccessDesc}
               </p>
             </div>
-            <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={copyMarkdown}
               className="flex items-center gap-1.5 text-sm text-primary-600 dark:text-primary-400 hover:underline"
+              aria-label={t.feedbackCopyMarkdown}
             >
-              <ExternalLink size={13} /> {t.feedbackOpenGithub}
-            </a>
+              {copied ? <Check size={13} className="text-green-500" /> : <Copy size={13} />}
+              {copied ? t.feedbackCopied : t.feedbackCopyMarkdown}
+            </button>
             <div className="flex gap-2 mt-2">
               <button onClick={reset} className="btn-secondary text-sm" aria-label={t.feedbackSendAnother}>{t.feedbackSendAnother}</button>
               <button onClick={onClose} className="btn-primary text-sm" aria-label={t.done}>{t.done}</button>
@@ -270,25 +265,6 @@ export default function FeedbackModal({ open, onClose, toolName }: FeedbackModal
                 <span className={`text-xs font-mono transition-colors ${isOverLimit ? 'text-red-500 font-bold' : isNearLimit ? 'text-orange-500' : 'text-gray-400'}`}>
                   {remaining.toLocaleString()} / {MAX_CHARS.toLocaleString()}
                 </span>
-              </div>
-            </div>
-
-            {/* No GitHub hint */}
-            <div className="bg-gray-50 dark:bg-gray-800/60 rounded-xl px-4 py-3 flex items-start gap-3">
-              <span className="text-lg shrink-0">💡</span>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs text-gray-500 dark:text-gray-400">
-                  {t.feedbackNoGithub}
-                </p>
-                <button
-                  onClick={copyMarkdown}
-                  disabled={!message.trim()}
-                  className="mt-1.5 flex items-center gap-1.5 text-xs text-primary-600 dark:text-primary-400 hover:underline disabled:opacity-40 disabled:no-underline"
-                  aria-label={t.feedbackCopyMarkdown}
-                >
-                  {copied ? <Check size={12} className="text-green-500" /> : <Copy size={12} />}
-                  {copied ? t.feedbackCopied : t.feedbackCopyMarkdown}
-                </button>
               </div>
             </div>
 

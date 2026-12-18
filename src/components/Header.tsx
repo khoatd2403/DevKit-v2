@@ -1,4 +1,4 @@
-import { Github, Menu, Newspaper } from 'lucide-react'
+import { Menu, Newspaper } from 'lucide-react'
 import { useFavorites } from '../hooks/useFavorites'
 import { tools } from '../tools-registry'
 import { useNavigate } from 'react-router-dom'
@@ -74,16 +74,6 @@ export default function Header({ onMenuClick, onSearchChange: _onSearchChange, o
           )}
         </button>
 
-        <a
-          href="https://github.com/khoatd2403/DevKit-v2"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn-ghost p-2"
-          title="GitHub"
-          aria-label="GitHub"
-        >
-          <Github size={18} />
-        </a>
       </div>
     </header>
   )

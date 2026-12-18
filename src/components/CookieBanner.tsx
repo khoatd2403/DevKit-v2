@@ -1,6 +1,19 @@
 import { useState } from 'react'
 import { Cookie, X } from 'lucide-react'
 
+// Mirrors the Consent Mode defaults set in index.html so the choice takes
+// effect immediately, not only on the next page load.
+function updateConsent(granted: boolean) {
+  const v = granted ? 'granted' : 'denied'
+  const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag
+  gtag?.('consent', 'update', {
+    ad_storage: v,
+    ad_user_data: v,
+    ad_personalization: v,
+    analytics_storage: v,
+  })
+}
+
 export default function CookieBanner() {
   const [visible, setVisible] = useState(() =>
     localStorage.getItem('devkit-cookie-consent') === null
@@ -10,11 +23,13 @@ export default function CookieBanner() {
 
   const accept = () => {
     localStorage.setItem('devkit-cookie-consent', 'accepted')
+    updateConsent(true)
     setVisible(false)
   }
 
   const decline = () => {
     localStorage.setItem('devkit-cookie-consent', 'declined')
+    updateConsent(false)
     setVisible(false)
   }
 
